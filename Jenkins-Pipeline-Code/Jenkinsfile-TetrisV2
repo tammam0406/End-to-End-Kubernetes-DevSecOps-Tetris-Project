@@ -60,7 +60,7 @@ pipeline {
             steps {
                 script {
                     dir('Tetris-V2') {
-                        withDockerRegistry(credentialsId: 'docker', toolName: 'docker') {
+                        withDockerRegistry(credentialsId: 'docker') {
                             sh 'docker system prune -f'
                             sh 'docker build -t tetrisv1 .'
                         }
@@ -71,7 +71,7 @@ pipeline {
         stage("Docker Image Pushing") {
             steps {
                 script {
-                    withDockerRegistry(credentialsId: 'docker', toolName: 'docker') {
+                    withDockerRegistry(credentialsId: 'docker') {
                         sh 'docker tag tetrisv1 avian19/tetrisv1:${BUILD_NUMBER}'
                         sh 'docker push avian19/tetrisv1:${BUILD_NUMBER}'
                     }
@@ -91,7 +91,7 @@ pipeline {
         stage('Update Deployment file') {
             environment {
                 GIT_REPO_NAME = "End-to-End-Kubernetes-DevSecOps-Tetris-Project"
-                GIT_USER_NAME = "AmanPathak-DevOps"
+                GIT_USER_NAME = "tammam0406"
             }
             steps {
                 dir('Manifest-file') {
