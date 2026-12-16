@@ -60,7 +60,7 @@ pipeline {
             steps {
                 script {
                     dir('Tetris-V1') {
-                        withDockerRegistry(credentialsId: 'docker', toolName: 'docker') {
+                        withDockerRegistry(credentialsId: 'docker') {
                             sh 'docker system prune -f'
                             sh 'docker build -t tetrisv1 .'
                         }
@@ -71,7 +71,7 @@ pipeline {
         stage("Docker Image Pushing") {
             steps {
                 script {
-                    withDockerRegistry(credentialsId: 'docker', toolName: 'docker') {
+                    withDockerRegistry(credentialsId: 'docker') {
                         sh 'docker tag tetrisv1 tammam95/tetrisv1:${BUILD_NUMBER}'
                         sh 'docker push tammam95/tetrisv1:${BUILD_NUMBER}'
                     }
